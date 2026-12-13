@@ -1,5 +1,5 @@
 class Zmd < Formula
-  desc "Fast Markdown parser and exporter (HTML, LaTeX, Typst, EPUB, DOCX) with knap templates"
+  desc "Fast Markdown parser and exporter for HTML, LaTeX, Typst, EPUB and DOCX"
   homepage "https://github.com/rishikanthc/zmd"
   url "https://github.com/rishikanthc/zmd/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "bbe1890a9f77815f53e4a5f625de334a9c7ee69495d07270dbc958e1d62650f4"
@@ -13,7 +13,7 @@ class Zmd < Formula
   end
 
   test do
-    assert_equal "<h1>Hi <em>there</em></h1>", pipe_output("#{bin}/zmd", "# Hi *there*").strip
+    assert_equal "<h1>Hi <em>there</em></h1>", pipe_output(bin/"zmd", "# Hi *there*").strip
     assert_path_exists lib/"libzmd.a"
     assert_path_exists include/"zmd.h"
   end
