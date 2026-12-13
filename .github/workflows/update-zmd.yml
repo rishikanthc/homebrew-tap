@@ -1,0 +1,36 @@
+name: update zmd
+
+# Points Formula/zmd.rb at the newest zmd release. Checks every 6 hours;
+# run it by hand right after a release to skip the wait.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: zmd release tag (default the latest)
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate the formula
+        id: gen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "version=$(python3 .github/scripts/update-zmd.py ${{ inputs.tag }})" >> "$GITHUB_OUTPUT"
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git diff --quiet && { echo "already up to date"; exit 0; }
+          git config user.name rishikanthc
+          git config user.email rishikanthc@gmail.com
+          git commit -am "zmd ${{ steps.gen.outputs.version }}"
+          git push
