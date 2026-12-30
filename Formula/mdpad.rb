@@ -2,9 +2,9 @@
 class Mdpad < Formula
   desc "Local-first Markdown scratchpad served on localhost"
   homepage "https://github.com/rishikanthc/mdpad"
-  url "https://github.com/rishikanthc/mdpad/releases/download/v0.3.6/mdpad-0.3.6.tar.gz"
-  version "0.3.6"
-  sha256 "57e8b04962090f923e510c137c6b39ac42a08841ac1d1853d1e34c4886534b9d"
+  url "https://github.com/rishikanthc/mdpad/releases/download/v0.3.7/mdpad-0.3.7.tar.gz"
+  version "0.3.7"
+  sha256 "9a5796fea56c2df23eb9c5d4e9925e3b7003a2c3fa764038dc1658194579f8fd"
   license all_of: ["MIT", "GPL-3.0-or-later"]
   depends_on "node"
 
